@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Discipline App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      padding: 20px;
+    }
+    button {
+      padding: 15px;
+      font-size: 18px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 10px;
+      background: orange;
+      color: black;
+    }
+    .big {
+      font-size: 40px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🔥 Daily Coding Discipline</h2>
+
+<p id="task">Today's Task: Pascal - Hello World</p>
+
+<div class="big" id="timer">10:00</div>
+
+<button onclick="startTimer()">Start 10 Min</button>
+
+<p id="status"></p>
+<p id="streak"></p>
+
+<script>
+let time = 600;
+let interval;
+
+function startTimer() {
+  clearInterval(interval);
+  interval = setInterval(() => {
+    time--;
+    let min = Math.floor(time / 60);
+    let sec = time % 60;
+    document.getElementById("timer").innerText =
+      `${min}:${sec < 10 ? '0' : ''}${sec}`;
+
+    if (time <= 0) {
+      clearInterval(interval);
+      markDone();
+    }
+  }, 1000);
+}
+
+function markDone() {
+  document.getElementById("status").innerText = "✅ Done for today";
+
+  let today = new Date().toDateString();
+  let last = localStorage.getItem("lastDate");
+  let streak = parseInt(localStorage.getItem("streak")) || 0;
+
+  if (last !== today) {
+    streak++;
+    localStorage.setItem("streak", streak);
+    localStorage.setItem("lastDate", today);
+  }
+
+  document.getElementById("streak").innerText =
+    "🔥 Streak: " + streak + " days";
+}
+
+// Load streak
+window.onload = () => {
+  let streak = localStorage.getItem("streak") || 0;
+  document.getElementById("streak").innerText =
+    "🔥 Streak: " + streak + " days";
+};
+</script>
+
+</body>
+</html>
